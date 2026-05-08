@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Billionaire Forum</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:#0b0f19;
+    color:white;
+    overflow-x:hidden;
+}
+
+header{
+    width:100%;
+    min-height:100vh;
+    background:
+    linear-gradient(rgba(0,0,0,.7), rgba(0,0,0,.7)),
+    url('https://images.unsplash.com/photo-1521737604893-d14cc237f11d?q=80&w=1600&auto=format&fit=crop');
+    background-size:cover;
+    background-position:center;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:20px;
+}
+
+.hero{
+    max-width:900px;
+}
+
+.hero h1{
+    font-size:70px;
+    color:#ffd700;
+    margin-bottom:20px;
+    text-shadow:0 0 20px rgba(255,215,0,.5);
+}
+
+.hero p{
+    font-size:22px;
+    line-height:1.7;
+    color:#ddd;
+    margin-bottom:30px;
+}
+
+.btn{
+    display:inline-block;
+    padding:16px 35px;
+    background:#ffd700;
+    color:#000;
+    text-decoration:none;
+    border-radius:40px;
+    font-weight:600;
+    transition:.3s;
+}
+
+.btn:hover{
+    transform:translateY(-5px);
+    background:white;
+}
+
+section{
+    padding:90px 10%;
+}
+
+.section-title{
+    text-align:center;
+    margin-bottom:60px;
+}
+
+.section-title h2{
+    font-size:45px;
+    color:#ffd700;
+    margin-bottom:15px;
+}
+
+.section-title p{
+    color:#ccc;
+    font-size:18px;
+}
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:25px;
+}
+
+.card{
+    background:#141c2e;
+    padding:30px;
+    border-radius:20px;
+    transition:.3s;
+    border:1px solid rgba(255,255,255,.05);
+}
+
+.card:hover{
+    transform:translateY(-8px);
+    box-shadow:0 10px 30px rgba(0,0,0,.4);
+}
+
+.card h3{
+    color:#ffd700;
+    margin-bottom:15px;
+    font-size:24px;
+}
+
+.card p{
+    color:#ccc;
+    line-height:1.8;
+}
+
+.team-section{
+    background:#101522;
+}
+
+.team-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+    gap:30px;
+}
+
+.team-card{
+    background:#182235;
+    padding:25px;
+    text-align:center;
+    border-radius:20px;
+}
+
+.team-card img{
+    width:120px;
+    height:120px;
+    border-radius:50%;
+    object-fit:cover;
+    margin-bottom:15px;
+    border:4px solid #ffd700;
+}
+
+.team-card h3{
+    color:#ffd700;
+    margin-bottom:8px;
+}
+
+.team-card p{
+    color:#bbb;
+    font-size:15px;
+    line-height:1.7;
+}
+
+.steps{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:25px;
+}
+
+.step{
+    background:#151d2f;
+    padding:35px;
+    border-radius:20px;
+    position:relative;
+}
+
+.step span{
+    position:absolute;
+    top:-15px;
+    left:20px;
+    background:#ffd700;
+    color:black;
+    width:40px;
+    height:40px;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-weight:700;
+}
+
+.step h3{
+    margin-top:15px;
+    margin-bottom:15px;
+    color:#ffd700;
+}
+
+.step p{
+    color:#ccc;
+    line-height:1.8;
+}
+
+.cta{
+    text-align:center;
+    background:
+    linear-gradient(rgba(0,0,0,.8), rgba(0,0,0,.8)),
+    url('https://images.unsplash.com/photo-1519389950473-47ba0277781c?q=80&w=1600&auto=format&fit=crop');
+    background-size:cover;
+    background-position:center;
+    padding:120px 10%;
+}
+
+.cta h2{
+    font-size:50px;
+    color:#ffd700;
+    margin-bottom:20px;
+}
+
+.cta p{
+    max-width:800px;
+    margin:auto;
+    color:#ddd;
+    line-height:1.8;
+    font-size:20px;
+    margin-bottom:30px;
+}
+
+footer{
+    background:#070b13;
+    padding:30px;
+    text-align:center;
+    color:#888;
+}
+
+@media(max-width:768px){
+
+.hero h1{
+    font-size:45px;
+}
+
+.hero p{
+    font-size:18px;
+}
+
+.section-title h2{
+    font-size:34px;
+}
+
+.cta h2{
+    font-size:35px;
+}
+
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="hero">
+        <h1>Billionaire Forum</h1>
+        <p>
+            A powerful community where people unite, build businesses together,
+            co-own establishments, share profits, and grow financially as a team.
+            Learn collaboration, leadership, digital opportunities, and how to
+            create wealth together instead of struggling alone.
+        </p>
+
+        <a href="#join" class="btn">Join The Movement</a>
+    </div>
+</header>
+
+<section>
+    <div class="section-title">
+        <h2>Why Billionaire Forum?</h2>
+        <p>Success becomes easier when smart people work together.</p>
+    </div>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>Team Ownership</h3>
+            <p>
+                Members can collaborate to create brands, online businesses,
+                startups, and establishments where everyone contributes
+                and earns together.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Learn Digital Skills</h3>
+            <p>
+                Gain practical knowledge in web development, marketing,
+                automation, AI tools, branding, online business,
+                and digital income systems.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Build Wealth Together</h3>
+            <p>
+                Instead of competing against each other, members combine
+                resources, ideas, and skills to create long-term opportunities.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Leadership Growth</h3>
+            <p>
+                Learn communication, teamwork, management,
+                financial growth, and how to lead successful teams.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<section class="team-section">
+
+    <div class="section-title">
+        <h2>Meet The Team Structure</h2>
+        <p>Everyone has a role that contributes to collective success.</p>
+    </div>
+
+    <div class="team-grid">
+
+        <div class="team-card">
+            <img src="https://randomuser.me/api/portraits/men/32.jpg">
+            <h3>Vision Leader</h3>
+            <p>
+                Guides the mission, plans business ideas,
+                and keeps the community focused on growth.
+            </p>
+        </div>
+
+        <div class="team-card">
+            <img src="https://randomuser.me/api/portraits/women/44.jpg">
+            <h3>Marketing Team</h3>
+            <p>
+                Promotes businesses, attracts customers,
+                and helps the establishment expand online.
+            </p>
+        </div>
+
+        <div class="team-card">
+            <img src="https://randomuser.me/api/portraits/men/54.jpg">
+            <h3>Development Team</h3>
+            <p>
+                Builds websites, apps, systems,
+                and digital tools for the community businesses.
+            </p>
+        </div>
+
+        <div class="team-card">
+            <img src="https://randomuser.me/api/portraits/women/61.jpg">
+            <h3>Finance Team</h3>
+            <p>
+                Handles planning, budgeting,
+                investments, and revenue distribution.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<section>
+
+    <div class="section-title">
+        <h2>How Members Earn Together</h2>
+        <p>Simple collaboration model for building opportunities.</p>
+    </div>
+
+    <div class="steps">
+
+        <div class="step">
+            <span>1</span>
+            <h3>Join A Team</h3>
+            <p>
+                Become part of a business group where your skills
+                and ideas can contribute to a real project.
+            </p>
+        </div>
+
+        <div class="step">
+            <span>2</span>
+            <h3>Work Together</h3>
+            <p>
+                Collaborate with designers, developers,
+                marketers, and creators to grow the company.
+            </p>
+        </div>
+
+        <div class="step">
+            <span>3</span>
+            <h3>Create Revenue</h3>
+            <p>
+                Earn through services, online products,
+                partnerships, advertisements, and digital businesses.
+            </p>
+        </div>
+
+        <div class="step">
+            <span>4</span>
+            <h3>Share Growth</h3>
+            <p>
+                Members benefit from the success of the establishment
+                through teamwork and shared opportunities.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<section class="cta" id="join">
+
+    <h2>Build Together. Earn Together.</h2>
+
+    <p>
+        Billionaire Forum is not just a community —
+        it is a movement of thinkers, creators, leaders,
+        and entrepreneurs building opportunities together.
+    </p>
+
+    <a href="#" class="btn">Become A Member</a>
+
+</section>
+
+<footer>
+    © 2026 Billionaire Forum • Teamwork Creates Wealth
+</footer>
+
+</body>
+</html>
